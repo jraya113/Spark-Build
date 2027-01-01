@@ -1,0 +1,6 @@
+#pragma once
+
+// Made by CMake from the last commit of this repository.
+#define SPARK_BUILD_VERSION "@SPARK_BUILD_SHOWN_VERSION@"
+#define SPARK_BUILD_COMMIT "@SPARK_BUILD_COMMIT@"
+#define SPARK_BUILD_DATE "@SPARK_BUILD_DATE@"

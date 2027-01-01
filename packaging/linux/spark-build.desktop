@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Spark Build
+GenericName=Building Design (BIM)
+Comment=Plan buildings, draw them on paper, check them and exchange them as IFC
+Exec=/usr/bin/spark-build %f
+Icon=spark-build
+Terminal=false
+Categories=Graphics;3DGraphics;Engineering;Construction;
+Keywords=BIM;IFC;Architecture;Building;CAD;DWG;DXF;
+MimeType=application/x-ifc;application/x-spark3d;image/vnd.dxf;image/vnd.dwg;model/step;
+StartupWMClass=SparkBuild

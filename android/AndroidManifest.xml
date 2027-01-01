@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.spark3d.build"
+    android:versionCode="-- %%INSERT_VERSION_CODE%% --"
+    android:versionName="-- %%INSERT_VERSION_NAME%% --"
+    android:installLocation="auto">
+
+    <!-- Minimum API 28+ (Android 9), which Qt 6 needs, with arm64-v8a + OpenGL ES 3.0 -->
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen.multitouch.distinct" android:required="false" />
+
+    <!-- Network for cloud storage and online AI and voice services -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Optional push-to-talk voice commands -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:name="org.qtproject.qt.android.bindings.QtApplication"
+        android:label="Spark Build"
+        android:icon="@mipmap/ic_launcher"
+        android:hardwareAccelerated="true"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="false">
+
+        <!-- configChanges names every change that Android can report. For one that it doesn't name,
+             Android makes the activity again. Qt can't continue from that: it restarts the app and
+             loses unsaved work, or shows an empty screen if SPARK3D was still starting. A new
+             color theme (assetsPaths) does this, also just after a tablet is switched on. -->
+        <activity
+            android:name="org.spark3d.app.SparkActivity"
+            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|touchscreen|mcc|mnc|density|colorMode|fontWeightAdjustment|grammaticalGender|assetsPaths"
+            android:label="Spark Build"
+            android:screenOrientation="fullUser"
+            android:resizeableActivity="true"
+            android:launchMode="singleTask"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Files that other apps open with this one. Most of them only know a general type. -->
+            <intent-filter android:label="Spark Build">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-ifc" />
+                <data android:mimeType="application/ifc" />
+                <data android:mimeType="application/step" />
+                <data android:mimeType="application/x-step" />
+                <data android:mimeType="application/p21" />
+                <data android:mimeType="application/iges" />
+                <data android:mimeType="application/sla" />
+                <data android:mimeType="application/x-ply" />
+                <data android:mimeType="application/x-tgif" />
+                <data android:mimeType="application/vnd.ms-pki.stl" />
+                <data android:mimeType="application/vnd.ms-3mfdocument" />
+                <data android:mimeType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml" />
+                <data android:mimeType="model/*" />
+            </intent-filter>
+
+            <meta-data android:name="android.app.lib_name" android:value="-- %%INSERT_APP_LIB_NAME%% --" />
+            <meta-data android:name="android.app.arguments" android:value="" />
+        </activity>
+    </application>
+</manifest>
