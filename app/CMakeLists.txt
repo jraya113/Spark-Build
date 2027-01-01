@@ -44,7 +44,7 @@ set_target_properties(spark_build_app PROPERTIES
     OUTPUT_NAME "SparkBuild"
     WIN32_EXECUTABLE ON # Otherwise Windows opens a black text window beside the program.
 )
-target_link_libraries(spark_build_app PRIVATE spark_build_identity spark3d::drawing Qt6::Quick)
+target_link_libraries(spark_build_app PRIVATE spark_build_identity spark3d::drawing spark3d::kernel Qt6::Quick)
 
 if(WIN32)
     set(PROJECT_VERSION "${SPARK_BUILD_VERSION}")

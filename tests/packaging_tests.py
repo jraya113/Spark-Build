@@ -1,5 +1,6 @@
 """Tests the files that installers are made from, and scripts/package.py."""
 
+import os
 import re
 import sys
 import tempfile
@@ -24,6 +25,7 @@ class PackagingTest(unittest.TestCase):
                 self.assertTrue((folder / name).is_file())
         self.assertRegex(package.project_version(), r"^\d+\.\d+\.\d+$")
 
+    @unittest.skipIf(os.name == "nt", "needs the links of Linux")
     def test_linux_finds_the_program_its_icon_and_its_files(self):
         with tempfile.TemporaryDirectory() as work:
             installed, root = Path(work, "installed"), Path(work, "root")

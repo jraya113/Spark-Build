@@ -51,6 +51,7 @@
       "inherits": "windows-base",
       "cacheVariables": {
         "VCPKG_TARGET_TRIPLET": "x64-windows-spark3d-release",
+        "VCPKG_HOST_TRIPLET": "x64-windows-spark3d-release",
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
