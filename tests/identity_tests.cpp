@@ -31,6 +31,7 @@ TEST(AboutTest, NamesTheProgramAndAllItsSoftware) {
     EXPECT_TRUE(text.contains(QStringLiteral("https://github.com/jraya113/Spark-Build")));
     EXPECT_TRUE(text.contains(QStringLiteral("made from the modules of [SPARK3D]")));
     EXPECT_TRUE(text.contains(spark_build::Version()));
+    EXPECT_TRUE(text.contains(QStringLiteral("(license:SPARK3D)"))); // Opens the GPL
     for (const char* software : {"Open CASCADE Technology", "Qt 6", "VTK", "Gmsh", "SolveSpace libslvs", "CalculiX", "LibreDWG", "Embree"}) {
         EXPECT_TRUE(text.contains(QStringLiteral("| ") + QString::fromLatin1(software))) << software;
     }

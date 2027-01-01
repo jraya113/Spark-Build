@@ -17,7 +17,7 @@ TEST(WordingTest, TheProgramHasItsOwnName) {
 
 TEST(WordingTest, SharedFilesAndAddressesKeepTheirName) {
     for (const char* text : {"SPARK3D Parts (*.SPARK)", "SPARK3D Documents (*.SPARK *.spark3d)", "a SPARK3D file with a building",
-                             "https://github.com/jraya113/SPARK3D", "SPARK3D_HOME"}) {
+                             "https://github.com/jraya113/SPARK3D", "SPARK3D_HOME", "[Read the license](license:SPARK3D)"}) {
         EXPECT_EQ(Worded(text), text);
     }
 }

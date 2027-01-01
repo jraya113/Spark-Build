@@ -8,6 +8,7 @@
 #include <gtest/gtest.h>
 
 #include <QAction>
+#include <QDockWidget>
 #include <QTabWidget>
 #include <QToolButton>
 
@@ -25,6 +26,9 @@ TEST_F(WindowsTest, TheBuildingTabIsTheFirst) {
     ASSERT_NE(ribbon, nullptr);
     EXPECT_EQ(ribbon->tabText(0), QStringLiteral("Building"));
     EXPECT_EQ(ribbon->currentIndex(), 0);
+    const auto* levels = window.findChild<QDockWidget*>(QStringLiteral("buildingDock"));
+    ASSERT_NE(levels, nullptr);
+    EXPECT_FALSE(levels->isHidden());
     EXPECT_TRUE(window.windowTitle().endsWith(QStringLiteral("Spark Build"))) << window.windowTitle().toStdString();
 }
 

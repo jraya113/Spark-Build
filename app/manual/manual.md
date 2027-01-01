@@ -10,7 +10,7 @@ Lengths are in millimeters and angles in degrees, unless a field shows another u
 
 **Find help while you work:** rest the mouse on an icon to see what it does, then click **Open in the manual** for more. In Tablet mode, press and hold an icon. **F1** opens this manual, at the command whose description is showing.
 
-![Spark Build with an example building: the Building tab at the top, the levels with their parts at the left, and the house in the middle.](images/spark-build-window.png)
+![Spark Build with an example building: the Building tab at the top, the office building in the middle, and the levels with their parts at the right.](images/spark-build-window.png)
 
 ## Getting started
 

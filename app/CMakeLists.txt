@@ -68,7 +68,7 @@ if(ANDROID)
 else()
     # The windows look for the programs that they start (CalculiX, DWG, spark3d-bim, vault server) beside this one.
     set_target_properties(spark_build_app PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${SPARK3D_BINARY_DIR}/ui/shell")
-    foreach(_helper IN ITEMS spark3d_dwg_program spark3d_bim_program spark3d_pdm_server spark3d_circuit_program spark3d_aerodynamics_program)
+    foreach(_helper IN ITEMS spark3d_dwg_program spark3d_bim_program spark3d_pdm_server spark3d_circuit_program spark3d_aerodynamics_program spark3d_claude_extension)
         if(TARGET ${_helper})
             add_dependencies(spark_build_app ${_helper})
         endif()
