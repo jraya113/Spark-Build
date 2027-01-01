@@ -31,6 +31,7 @@ if(NOT TARGET spark3d::ui_shell)
     message(FATAL_ERROR "SPARK3D was configured without its windows. The summary above says which library is missing.")
 endif()
 
+include(cmake/OtherLibraries.cmake)
 add_subdirectory(app)
 if(SPARK_BUILD_TESTS)
     add_subdirectory(tests)

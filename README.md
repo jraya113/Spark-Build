@@ -26,6 +26,8 @@ You need CMake 3.28, Ninja, a C++20 compiler and [vcpkg](https://vcpkg.io) with 
 git clone --recurse-submodules https://github.com/jraya113/Spark-Build
 cd Spark-Build
 cmake --preset linux-gcc-release        # or windows-msvc-release, in a prompt for x64 of Visual Studio
+cmake --build --preset linux-gcc-release --target spark3d_ext_libslvs
+cmake --preset linux-gcc-release        # again, because it now finds the solver for sketches
 cmake --build --preset linux-gcc-release
 ctest --preset linux-gcc-release
 ```
