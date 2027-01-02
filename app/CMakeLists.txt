@@ -1,7 +1,7 @@
 find_package(Qt6 COMPONENTS Core Gui Widgets Quick REQUIRED)
 
 # What the About window shows: the version, and the last commit with its date. Changed files without a commit say so.
-set(SPARK_BUILD_RELEASE "" CACHE STRING "Name of this release, such as v0.1.0-review.1. Empty for a build of your own.")
+set(SPARK_BUILD_RELEASE "" CACHE STRING "Name of this release, such as v2027.1.1. Empty for a build of your own.")
 string(REGEX REPLACE "^v" "" SPARK_BUILD_SHOWN_VERSION "${SPARK_BUILD_RELEASE}")
 if(SPARK_BUILD_SHOWN_VERSION STREQUAL "")
     set(SPARK_BUILD_SHOWN_VERSION "${SPARK_BUILD_VERSION}")

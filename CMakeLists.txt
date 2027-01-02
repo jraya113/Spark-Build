@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.28)
 
+# Year.Month.Build, like all programs of the Spark family: 2027.1.2 is the second build of January 2027.
 project(
     SPARK_BUILD
-    VERSION 0.1.0
+    VERSION 2027.1.1
     DESCRIPTION "Spark Build, a program for buildings (BIM) and architecture, made from the modules of SPARK3D"
     LANGUAGES C CXX
 )

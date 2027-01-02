@@ -22,6 +22,7 @@ Spark Build is a standalone program for buildings (BIM) and architecture, on the
 - Every feature and correction has a GoogleTest test.
 - **The manual** (`app/manual/manual.md`) has its own chapters, and takes the others from SPARK3D's manual: `{chapter id}` a chapter, `{chapter id -other}` without one of its sections, `{include id}` a single section. Every button needs a section, which a test checks. A change of a screen changes the manual in the same commit.
 - **Names:** texts of the shared windows say "SPARK3D", and `InOwnWords` puts the name of this program there. Kinds of files, such as "SPARK3D Documents", keep theirs.
+- **Version:** Year.Month.Build, the same in all Spark programs, such as 2027.1.1 for the first build of January 2027 and 2027.2.1 for the first of February, without a zero in front of the month. Raise it in `CMakeLists.txt` before each build that people get, and use it for `SPARK_BUILD_RELEASE` and `--tag`, with a `v` in front.
 - **Icons:** change `scripts/make_icons.py`, not the files, and run it with `--all`.
 - **License:** GPL-3.0-only, because SPARK3D and some of its libraries are. Instructor must stay usable as a closed-source product, so nothing from here goes into it. It is only started as a program.
 - **No vendoring:** libraries come from SPARK3D's `vcpkg.json`, tools from its `tools-manifest.json`.
