@@ -1,6 +1,7 @@
 // Spark Build, the program for buildings of the Spark family. Its windows come from external/SPARK3D.
 #include "self_test.hpp"
 #include "spark3d/drawing/view_store.hpp"
+#include "spark3d/kernel/program_end.hpp"
 #include "spark3d/ui/desktop/app_image.hpp"
 #include "spark3d/ui/desktop/crash_reports.hpp"
 #include "spark3d/ui/help/plain_labels.hpp"
@@ -76,9 +77,7 @@ void Open(SparkShellWindow& window, const QString& file) {
     QTimer::singleShot(0, &window, [&window, file]() { window.OpenUrl(QUrl::fromLocalFile(file)); });
 }
 
-} // namespace
-
-int main(int argc, char* argv[]) {
+int RunProgram(int argc, char* argv[]) {
     ChooseGraphics();
     QApplication app(argc, argv);
 #ifdef Q_OS_ANDROID
@@ -127,4 +126,10 @@ int main(int argc, char* argv[]) {
         spark_build::RunSelfTest(app, window, options);
     }
     return QApplication::exec();
+}
+
+} // namespace
+
+int main(int argc, char* argv[]) {
+    return spark3d::kernel::EndProgram(RunProgram(argc, argv));
 }

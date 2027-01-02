@@ -113,7 +113,7 @@ endif()
 
 # Open Image Denoise loads the part for the processor by itself, so nothing else names that file.
 set(SPARK3D_DENOISER_PART "")
-if(TARGET OpenImageDenoise)
+if(SPARK3D_DENOISER_DIR)
     file(GLOB SPARK3D_DENOISER_PART
         "${SPARK3D_DENOISER_DIR}/OpenImageDenoise_device_cpu.dll" "${SPARK3D_DENOISER_DIR}/libOpenImageDenoise_device_cpu.so.*")
     if(NOT SPARK3D_DENOISER_PART)
