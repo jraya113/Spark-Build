@@ -8,18 +8,22 @@ namespace spark_build {
 
 namespace {
 
-constexpr const char* kSharedName = "SPARK3D";
+constexpr const char* kSharedName = "Spark Designer";
 
 } // namespace
 
 QString InOwnWords(const QString& text) {
-    static const QRegularExpression kProgramFile(QStringLiteral("\\bSPARK3D(?=\\.exe\\b)"));
-    // "SPARK3D Parts (*.SPARK)" is a kind of file, and "github.com/…/SPARK3D" and "license:SPARK3D" are
-    // addresses.
+    static const QRegularExpression kProgramFile(QStringLiteral("\\bSparkDesigner(?=\\.exe\\b)"));
+    static const QRegularExpression kPackage(QStringLiteral("(?<=/opt/)spark-designer\\b"));
+    // "Spark Designer Parts (*.SPARK)" is a kind of file, "C:\Spark Designer Vault" a folder that the programs share, and
+    // "Spark Designer, Spark Build and …" names both.
     static const QRegularExpression kName(
-        QStringLiteral("(?<![\\w/\\\\.%:])SPARK3D(?![\\w/\\\\]| (?:Parts?|Assembl(?:y|ies)|Drawings?|Presentations?|Features|Sheet "
-                       "Templates|Documents?|Copies|files?|Files?)\\b)"));
-    return QString(text).replace(kProgramFile, QStringLiteral("SparkBuild")).replace(kName, QStringLiteral("Spark Build"));
+        QStringLiteral("(?<![\\w/\\\\.%:])Spark Designer(?![\\w/\\\\]|, Spark Build\\b| (?:Parts?|Assembl(?:y|ies)|Drawings?|Presentations?|"
+                       "Features|Sheet Templates|Documents?|documents?|Vault|Copies|Backups|files?|Files?)\\b)"));
+    return QString(text)
+        .replace(kProgramFile, QStringLiteral("SparkBuild"))
+        .replace(kPackage, QStringLiteral("spark-build"))
+        .replace(kName, QStringLiteral("Spark Build"));
 }
 
 QString NameTranslator::translate(const char* /*context*/, const char* sourceText, const char* /*disambiguation*/, int /*n*/) const {

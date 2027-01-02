@@ -21,7 +21,7 @@ APP = make_installer.App(
     "graphics", "Building design (BIM) and architecture",
     " Spark Build plans buildings in 3D, draws them on paper, checks them,\n"
     " makes pictures of them and exchanges them with other programs as IFC.\n",
-    ROOT / "packaging", "https://github.com/jraya113/Spark-Build")
+    folder=ROOT / "packaging", homepage="https://github.com/jraya113/Spark-Build")
 
 
 def project_version():

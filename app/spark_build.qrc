@@ -4,6 +4,7 @@
         <file alias="icon.svg">icons/icon.svg</file>
         <file alias="icon-small.svg">icons/icon-small.svg</file>
         <file alias="logo.svg">icons/logo.svg</file>
+        <file>startup/house.jpg</file>
     </qresource>
     <qresource prefix="/spark3d/ui/help/images">
         <file alias="spark-build-window.png">manual/images/spark-build-window.png</file>

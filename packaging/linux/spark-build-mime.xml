@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPARK3D declares the same type for .SPARK files. Linux joins the two when both programs are installed. -->
+<!-- Spark Designer declares the same type for .SPARK files. Linux joins the two when both programs are installed. -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="application/x-ifc">
     <comment>IFC building model</comment>
@@ -7,7 +7,7 @@
     <icon name="spark-build"/>
   </mime-type>
   <mime-type type="application/x-spark3d">
-    <comment>SPARK3D document</comment>
+    <comment>Spark Designer document</comment>
     <glob pattern="*.spark"/>
   </mime-type>
 </mime-info>
