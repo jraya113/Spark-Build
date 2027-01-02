@@ -33,6 +33,10 @@ if(NOT TARGET spark3d::ui_shell)
 endif()
 
 include(cmake/OtherLibraries.cmake)
+if(ANDROID)
+    # Qt for Android is built without zstd, so it cannot read resources packed with it. SPARK3D sets this for its own folder.
+    list(APPEND CMAKE_AUTORCC_OPTIONS --no-zstd)
+endif()
 add_subdirectory(app)
 if(SPARK_BUILD_TESTS)
     add_subdirectory(tests)

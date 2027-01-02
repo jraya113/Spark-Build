@@ -36,7 +36,7 @@ ctest --preset linux-gcc-release
 
 **Installers:** `cmake --install build/<preset> --component SparkBuild --prefix package/SparkBuild`, then `scripts/package.py`, which says how to use it.
 
-**Android:** the preset `android-arm64-release` needs the same things as the Android app of Spark Designer.
+**Android:** the preset `android-arm64-release` needs the same things as the Android app of Spark Designer. In a new build folder, build the target `spark3d_ext_libslvs` first and configure again, or sketches are left out. Then `spark_build_app_make_apk` makes the app.
 
 ## License
 
