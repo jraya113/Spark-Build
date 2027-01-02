@@ -34,9 +34,9 @@ ctest --preset linux-gcc-release
 
 `external/SPARK3D/scripts/setup_tools.sh` (or `.ps1`) gets CalculiX and the other tools that are not libraries. The program is `SparkBuild` in `build/<preset>/external/SPARK3D/ui/shell`, beside the programs that it starts. Try `SparkBuild --tablet` for the layout of the tablet.
 
-**Installers:** `cmake --install build/<preset> --component SparkBuild --prefix package/SparkBuild`, then `scripts/package.py`, which says how to use it.
+**Installers:** `cmake --install build/<preset> --component SparkBuild --prefix package/SparkBuild`, then `scripts/package.py`, which says how to use it. `scripts/test_linux_package.sh` tries the package for Linux in a clean container.
 
-**Android:** the preset `android-arm64-release` needs the same things as the Android app of Spark Designer.
+**Android:** the preset `android-arm64-release` needs the same things as the Android app of Spark Designer. In a new build folder, build the target `spark3d_ext_libslvs` first and configure again, or sketches are left out. Then `spark_build_app_make_apk` makes the app.
 
 ## License
 
