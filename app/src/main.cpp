@@ -29,10 +29,13 @@
 #include <QTimer>
 #include <QUrl>
 #ifndef Q_OS_ANDROID
+#include "spark3d/ui/help/startup_screen.hpp"
+
 #include <QVTKOpenGLNativeWidget.h>
 #endif
 
 #include <filesystem>
+#include <optional>
 
 namespace {
 
@@ -96,9 +99,14 @@ int RunProgram(int argc, char* argv[]) {
     QApplication::setStyle(QStyleFactory::create(QStringLiteral("Fusion"))); // The same look on every system
 
     const auto options = spark_build::ReadOptions(QCoreApplication::arguments());
+#ifndef Q_OS_ANDROID
+    std::optional<spark3d::ui::help::StartupScreen> startupScreen;
+#endif
     if (!options.selfTest) {
         KeepDrawnViews();
 #ifndef Q_OS_ANDROID
+        startupScreen.emplace(spark_build::StartupPicture());
+        startupScreen->Appear();
         if (spark3d::ui::desktop::StartCrashReports(spark3d::ui::desktop::CrashReportFolder())) {
             QObject::connect(&app, &QCoreApplication::aboutToQuit, []() { spark3d::ui::desktop::StopCrashReports(); });
         }
@@ -114,6 +122,11 @@ int RunProgram(int argc, char* argv[]) {
         window.SetMode(UiMode::Tablet);
     }
     window.show();
+#ifndef Q_OS_ANDROID
+    if (startupScreen) {
+        startupScreen->LeaveAfter(window);
+    }
+#endif
     if (!options.selfTest) {
         OfferWhatIsThere(window);
     }

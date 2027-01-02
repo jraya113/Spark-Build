@@ -6,9 +6,9 @@ It is a program of its own for Windows and Linux, with a layout for tablets, and
 
 | Program | How it works with Spark Build |
 | --- | --- |
-| [SPARK3D](https://github.com/jraya113/SPARK3D), the designer of the family | Opens the same `.SPARK` files and has the Building tab too. Each program opens the document in the other one |
+| [Spark Designer](https://github.com/jraya113/SPARK3D) | Opens the same `.SPARK` files and has the Building tab too. Each program opens the document in the other one |
 | Spark Vault | Opens `.SPARK` and `.ifc` files in Spark Build. The Spark Vault tab and **Work Together** use the same vaults |
-| [Instructor](https://github.com/jraya113/Instructor), for assembly instructions | Gets the building as a STEP file with one click |
+| [Spark Assembler](https://github.com/jraya113/Instructor), for assembly instructions | Gets the building as a STEP file with one click |
 
 None of them has to be installed.
 
@@ -16,11 +16,11 @@ None of them has to be installed.
 
 Spark Build is written in C++20 and uses Open CASCADE, VTK, Qt 6, Gmsh, CalculiX, SolveSpace and the other open source software that its About window lists.
 
-The Building environment, the 3D view, the windows, the tablet interface and the calculations are modules of SPARK3D. This repository has SPARK3D as a Git submodule in `external/SPARK3D` and copies nothing from it, so a correction there arrives here with a new version of the submodule. Here is only what makes the program Spark Build: its start, name, logo, manual, installers and tests.
+The Building environment, the 3D view, the windows, the tablet interface and the calculations are modules of Spark Designer. This repository has its repository, SPARK3D, as a Git submodule in `external/SPARK3D` and copies nothing from it, so a correction there arrives here with a new version of the submodule. Here is only what makes the program Spark Build: its start, name, logo, manual, installers and tests.
 
 ## Build it
 
-You need CMake 3.28, Ninja, a C++20 compiler and [vcpkg](https://vcpkg.io) with `VCPKG_ROOT` set. SPARK3D's [README](https://github.com/jraya113/SPARK3D#readme) lists the packages that Linux needs. The first build takes some hours, because vcpkg builds the libraries.
+You need CMake 3.28, Ninja, a C++20 compiler and [vcpkg](https://vcpkg.io) with `VCPKG_ROOT` set. Its [README](https://github.com/jraya113/SPARK3D#readme) lists the packages that Linux needs. The first build takes some hours, because vcpkg builds the libraries.
 
 ```
 git clone --recurse-submodules https://github.com/jraya113/Spark-Build
@@ -36,8 +36,8 @@ ctest --preset linux-gcc-release
 
 **Installers:** `cmake --install build/<preset> --component SparkBuild --prefix package/SparkBuild`, then `scripts/package.py`, which says how to use it.
 
-**Android:** the preset `android-arm64-release` needs the same things as the Android app of SPARK3D.
+**Android:** the preset `android-arm64-release` needs the same things as the Android app of Spark Designer.
 
 ## License
 
-GPL-3.0-only, like SPARK3D. See [LICENSE](LICENSE).
+GPL-3.0-only, like Spark Designer. See [LICENSE](LICENSE).

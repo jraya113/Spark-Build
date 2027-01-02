@@ -44,7 +44,7 @@ class PackagingTest(unittest.TestCase):
     def test_the_android_app_has_its_own_name(self):
         text = (ROOT / "android/AndroidManifest.xml").read_text(encoding="utf-8")
         self.assertIn('package="org.spark3d.build"', text)
-        self.assertNotIn('label="SPARK3D"', text)
+        self.assertNotIn('label="Spark Designer"', text)
         # The Java code is shared, and has the name of the program that it was made for.
         self.assertIn('android:name="org.spark3d.app.SparkActivity"', text)
 

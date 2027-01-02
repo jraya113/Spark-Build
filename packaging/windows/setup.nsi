@@ -3,6 +3,7 @@
 !define APP "Spark Build"
 !define PROGRAM "SparkBuild.exe"
 !define ABOUT "Spark Build is a program for buildings: plans, drawings, checks and IFC files."
+!define PUBLISHER "Spark Build contributors"
 !include "..\..\external\SPARK3D\packaging\windows\common.nsh"
 
 !define OWN_KEY "${CLASSES}\Applications\SparkBuild.exe"
@@ -27,7 +28,7 @@ Section "Spark Build" SectionProgram
     SetShellVarContext current
     !insertmacro PutFiles
 
-    ; A double-click on a file opens Spark Build only when no other program has that kind of file, such as SPARK3D.
+    ; A double-click on a file opens Spark Build only when no other program has that kind of file, such as Spark Designer.
     !macro AddFileType EXTENSION CLASS NAME
         WriteRegStr HKCU "${CLASSES}\${CLASS}" "" "${NAME}"
         WriteRegStr HKCU "${CLASSES}\${CLASS}\DefaultIcon" "" "$INSTDIR\${PROGRAM},0"
@@ -39,7 +40,7 @@ Section "Spark Build" SectionProgram
         ${EndIf}
     !macroend
     !insertmacro AddFileType "ifc" "SparkBuild.Ifc" "IFC Building Model"
-    !insertmacro AddFileType "SPARK" "SparkBuild.Document" "SPARK3D Document"
+    !insertmacro AddFileType "SPARK" "SparkBuild.Document" "Spark Designer Document"
 
     ; "Open with" offers it for these.
     WriteRegStr HKCU "${OWN_KEY}" "FriendlyAppName" "Spark Build"

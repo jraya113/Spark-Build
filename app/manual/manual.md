@@ -4,7 +4,7 @@ Spark Build is a program for buildings. You plan walls, floors, roofs, stairs, s
 
 New here? Start with [your first building](#first-building). Everything about buildings is in [Building tab](#building).
 
-Spark Build belongs to the same family as SPARK3D, Spark Vault and Instructor, and [works with them](#family). It also runs alone.
+Spark Build belongs to the same family as {designer}, Spark Vault and {instructor}, and [works with them](#family). It also runs alone.
 
 Lengths are in millimeters and angles in degrees, unless a field shows another unit. A document can also use [inches](#unitsButton).
 
@@ -16,7 +16,7 @@ Lengths are in millimeters and angles in degrees, unless a field shows another u
 
 ### Install and start the program {#start-program}
 
-See [what your computer needs](#computer) first. Spark Build needs no other program. When SPARK3D, Spark Vault or Instructor is installed too, they find each other.
+See [what your computer needs](#computer) first. Spark Build needs no other program. When {designer}, Spark Vault or {instructor} is installed too, they find each other.
 
 **On Windows 10 or 11:**
 
@@ -28,7 +28,7 @@ See [what your computer needs](#computer) first. Spark Build needs no other prog
 
 **On an Android tablet:** open the `.apk` file that starts with `Spark-Build`. It starts in [Tablet mode](#tablet).
 
-A double-click on an IFC file opens it in Spark Build, unless another program already opens these files. Files that end in `.SPARK` open in SPARK3D when that is installed.
+A double-click on an IFC file opens it in Spark Build, unless another program already opens these files. Files that end in `.SPARK` open in {designer} when that is installed.
 
 To remove Spark Build on Windows, open **Settings > Apps > Installed apps**. Your files stay.
 
@@ -83,13 +83,13 @@ Tap **Building**. The commands for the site are together under **On Site**:
 
 | Program | What it is for | How it works with Spark Build |
 | --- | --- | --- |
-| SPARK3D | Parts, machines, sheet metal and simulations | Opens the same `.SPARK` files, and has the Building tab too. [Open in SPARK3D](#openInOtherButton) hands the building over |
+| {designer} | Parts, machines, sheet metal and simulations | Opens the same `.SPARK` files, and has the Building tab too. [Open in {designer}](#openInOtherButton) hands the building over |
 | Spark Vault | Keeps every version of your files, alone or with a team | Opens `.SPARK` and `.ifc` files in Spark Build. The [Spark Vault tab](#pdm) does the same from inside |
-| Instructor | Step-by-step work instructions | [Open in Instructor](#openBuildingInInstructorButton) hands it the building as STEP |
+| {instructor} | Step-by-step work instructions | [Open in {instructor}](#openBuildingInInstructorButton) hands it the building as STEP |
 
 None of them is needed. When a program is not installed, its command says so.
 
-Spark Build and SPARK3D on the same computer share their settings, such as the colors, the units and the keys.
+Spark Build and {designer} on the same computer share their settings, such as the colors, the units and the keys.
 
 {chapter building}
 

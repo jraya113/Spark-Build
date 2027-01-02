@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QFile>
+#include <QImage>
 #include <QRegularExpression>
 #include <QTextBrowser>
 
@@ -25,11 +26,15 @@ TEST(IdentityTest, TheProgramIsSparkBuild) {
     EXPECT_FALSE(icons::RenderLogo(72).isNull());
 }
 
+TEST(IdentityTest, TheStartupPictureIsThere) {
+    EXPECT_EQ(QImage(spark_build::StartupPicture()).size(), QSize(1640, 960));
+}
+
 TEST(AboutTest, NamesTheProgramAndAllItsSoftware) {
     const QString text = help::AboutMarkdown();
     EXPECT_TRUE(text.contains(QStringLiteral("Spark Build is free software")));
     EXPECT_TRUE(text.contains(QStringLiteral("https://github.com/jraya113/Spark-Build")));
-    EXPECT_TRUE(text.contains(QStringLiteral("made from the modules of [SPARK3D]")));
+    EXPECT_TRUE(text.contains(QStringLiteral("made from the modules of [Spark Designer]")));
     EXPECT_TRUE(text.contains(spark_build::Version()));
     EXPECT_TRUE(text.contains(QStringLiteral("(license:SPARK3D)"))); // Opens the GPL
     for (const char* software : {"Open CASCADE Technology", "Qt 6", "VTK", "Gmsh", "SolveSpace libslvs", "CalculiX", "LibreDWG", "Embree"}) {
@@ -52,7 +57,7 @@ TEST(ManualTest, SpeaksOfSparkBuild) {
     EXPECT_TRUE(text.startsWith(QStringLiteral("Spark Build user manual"))) << text.left(80).toStdString();
     EXPECT_TRUE(text.contains(QStringLiteral("Your first building")));
     EXPECT_TRUE(text.contains(QStringLiteral("On the building site")));
-    for (const char* left : {"{include", "{chapter", "{app}", "{designer}", "{either"}) {
+    for (const char* left : {"{include", "{chapter", "{app}", "{designer}", "{instructor}", "{either"}) {
         EXPECT_FALSE(text.contains(QString::fromLatin1(left))) << left;
     }
     EXPECT_LT(text.indexOf(QStringLiteral("Building tab")), text.indexOf(QStringLiteral("Rocket tab")));

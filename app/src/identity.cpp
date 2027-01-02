@@ -34,13 +34,15 @@ spark3d::ui::help::ProgramFacts Facts() {
             .created = Created(),
             .wording = &InOwnWords,
             // A literal, because the name must stay as it is here.
-            .madeFrom = QStringLiteral("Spark Build is made from the modules of [SPARK3D](https://github.com/jraya113/SPARK3D), "
-                                       "which is under the same license. Its geometry, its 3D view and its windows are those of SPARK3D.")};
+            .madeFrom = QStringLiteral("Spark Build is made from the modules of [Spark Designer](https://github.com/jraya113/SPARK3D), "
+                                       "which is under the same license. Its geometry, its 3D view and its windows are those of Spark Designer.")};
 }
 
 } // namespace
 
 QString Version() { return QStringLiteral(SPARK_BUILD_VERSION); }
+
+QString StartupPicture() { return QStringLiteral(":/spark_build/startup/house.jpg"); }
 
 void Prepare(QApplication& app) {
     LoadResources();

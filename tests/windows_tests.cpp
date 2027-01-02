@@ -54,7 +54,7 @@ TEST_F(WindowsTest, EveryIconIsInTheManual) {
 }
 
 TEST_F(WindowsTest, NoTextSaysThatThisIsAnotherProgram) {
-    const QString other = QStringLiteral("SPARK3D");
+    const QString other = QStringLiteral("Spark Designer");
     for (const auto* button : window.findChildren<QToolButton*>()) {
         if (button->objectName() != QStringLiteral("openInOtherButton")) {
             EXPECT_FALSE(button->text().contains(other)) << button->objectName().toStdString();
