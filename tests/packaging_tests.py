@@ -23,7 +23,7 @@ class PackagingTest(unittest.TestCase):
                      f"linux/{app.package}.desktop", f"linux/{app.mime}"):
             with self.subTest(name=name):
                 self.assertTrue((folder / name).is_file())
-        self.assertRegex(package.project_version(), r"^\d+\.\d+\.\d+$")
+        self.assertRegex(package.project_version(), r"^20\d\d\.([1-9]|1[0-2])\.[1-9]\d*$")
 
     @unittest.skipIf(os.name == "nt", "needs the links of Linux")
     def test_linux_finds_the_program_its_icon_and_its_files(self):

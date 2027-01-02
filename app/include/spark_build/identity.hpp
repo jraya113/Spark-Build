@@ -10,7 +10,7 @@ namespace spark_build {
 /// Call it after QApplication is made, and before any window.
 void Prepare(QApplication& app);
 
-/// Such as "0.1.0", with the name of a review version
+/// Such as "2027.1.1": the year, the month, and the number of the build in that month
 [[nodiscard]] QString Version();
 
 } // namespace spark_build

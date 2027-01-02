@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Makes an installer of Spark Build from the folder that `cmake --install --component SparkBuild` filled.
 
-    python scripts/package.py windows package/SparkBuild SparkBuild-setup.exe --tag v0.1.0 --runtime 14.50
-    python scripts/package.py linux package/SparkBuild SparkBuild.deb --tag v0.1.0
+    python scripts/package.py windows package/SparkBuild SparkBuild-setup.exe --tag v2027.1.1 --runtime 14.50
+    python scripts/package.py linux package/SparkBuild SparkBuild.deb --tag v2027.1.1
 
 On Linux, the ending of the last file says which package it makes: .deb, .rpm, .pkg.tar.zst or .AppImage.
 The script of SPARK3D does the work. What it needs is described there, in external/SPARK3D/scripts/make_installer.py.
